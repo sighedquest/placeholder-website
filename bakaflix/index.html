@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BakaFlix</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="logo">Baka<span>Flix</span></div>
+    <div class="tagline">Made with ❤️</div>
+  </nav>
+
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">✦ Original Collection</div>
+      <h1 class="hero-title">Stories<br>Made <em>For</em><br>You.</h1>
+      <p class="hero-desc">
+        A private little cinema — every frame edited with love,
+        every moment made to make you smile. Happy Birthday. 🎂
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary"
+          onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5,3 19,12 5,21"/>
+          </svg>
+          Watch Now
+        </button>
+        <button class="btn btn-secondary"
+          onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+          Browse Memories
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       PROJECTS — BakaFlix Originals
+  ══════════════════════════════════════════ -->
+  <section id="projects">
+    <div class="section-label">✦ BakaFlix Originals</div>
+    <div class="section-title">The Collection</div>
+
+    <div class="video-grid">
+
+      <!-- ── Project 1 ──
+           To add thumbnail: replace <div class="thumb-placeholder">…</div>
+           with: <img class="thumb-img" src="thumbnails/project1.jpg" alt="Project 1">
+           To link video: update the src string in openModal() below
+      -->
+      <div class="video-card" onclick="openModal('videos/project1.mp4')">
+        <div class="thumb-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M10 9l5 3-5 3V9z"/>
+          </svg>
+          <span class="ph-title">Project One</span>
+        </div>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="card-overlay">
+          <div class="card-title">Project Title One</div>
+          <div class="card-meta">2022 · Short Film</div>
+        </div>
+      </div>
+
+      <!-- ── Project 2 ── -->
+      <div class="video-card" onclick="openModal('videos/project2.mp4')">
+        <div class="thumb-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M10 9l5 3-5 3V9z"/>
+          </svg>
+          <span class="ph-title">Project Two</span>
+        </div>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="card-overlay">
+          <div class="card-title">Project Title Two</div>
+          <div class="card-meta">2023 · Short Film</div>
+        </div>
+      </div>
+
+      <!-- ── Project 3 ── -->
+      <div class="video-card" onclick="openModal('videos/project3.mp4')">
+        <div class="thumb-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M10 9l5 3-5 3V9z"/>
+          </svg>
+          <span class="ph-title">Project Three</span>
+        </div>
+        <div class="play-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+        <div class="card-overlay">
+          <div class="card-title">Project Title Three</div>
+          <div class="card-meta">2024 · Short Film</div>
+        </div>
+      </div>
+
+      <!-- ── Project 4 — UPCOMING ── -->
+      <div class="video-card upcoming">
+        <div class="thumb-placeholder">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <path d="M10 9l5 3-5 3V9z"/>
+          </svg>
+          <span class="ph-title">Project Four</span>
+        </div>
+        <div class="upcoming-badge">Upcoming</div>
+        <div class="coming-soon-overlay">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <div class="coming-soon-text">Coming Soon</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider">
+
+
+  <!-- ══════════════════════════════════════════
+       MEMORIES — Photo Carousels
+  ══════════════════════════════════════════ -->
+  <section id="memories">
+    <div class="section-label">✦ Memory Lane</div>
+    <div class="section-title">Photo Albums</div>
+
+
+    <!-- ── Hugs ──
+         To add photos: replace each <div class="carousel-placeholder">…</div>
+         with: <img src="photos/hugs/1.jpg" alt="">
+         Add or remove .carousel-item divs as needed.
+    -->
+    <div class="carousel-section">
+      <div class="carousel-header">
+        <div>
+          <div class="section-label" style="padding:0; margin-bottom:4px;">Album</div>
+          <div class="section-title" style="padding:0; margin-bottom:0; font-size:1.4rem;">Hugs 🫂</div>
+        </div>
+        <div class="carousel-scroll-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+          Scroll
+        </div>
+      </div>
+      <div class="carousel-track" id="hugs-track"
+        onmousedown="startDrag(event,this)"
+        onmousemove="onDrag(event,this)"
+        onmouseup="endDrag(this)"
+        onmouseleave="endDrag(this)">
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+      </div>
+      <div class="carousel-dots" id="hugs-dots"></div>
+    </div>
+
+
+    <!-- ── Sunkissed ── -->
+    <div class="carousel-section">
+      <div class="carousel-header">
+        <div>
+          <div class="section-label" style="padding:0; margin-bottom:4px;">Album</div>
+          <div class="section-title" style="padding:0; margin-bottom:0; font-size:1.4rem;">Sunkissed ☀️</div>
+        </div>
+        <div class="carousel-scroll-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+          Scroll
+        </div>
+      </div>
+      <div class="carousel-track" id="sunkissed-track"
+        onmousedown="startDrag(event,this)"
+        onmousemove="onDrag(event,this)"
+        onmouseup="endDrag(this)"
+        onmouseleave="endDrag(this)">
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+      </div>
+      <div class="carousel-dots" id="sunkissed-dots"></div>
+    </div>
+
+
+    <!-- ── Apsara ── -->
+    <div class="carousel-section">
+      <div class="carousel-header">
+        <div>
+          <div class="section-label" style="padding:0; margin-bottom:4px;">Album</div>
+          <div class="section-title" style="padding:0; margin-bottom:0; font-size:1.4rem;">Apsara 🌸</div>
+        </div>
+        <div class="carousel-scroll-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+          Scroll
+        </div>
+      </div>
+      <div class="carousel-track" id="apsara-track"
+        onmousedown="startDrag(event,this)"
+        onmousemove="onDrag(event,this)"
+        onmouseup="endDrag(this)"
+        onmouseleave="endDrag(this)">
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+        <div class="carousel-item"><div class="carousel-placeholder"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>Add Photo</div></div>
+      </div>
+      <div class="carousel-dots" id="apsara-dots"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-logo">Baka<span>Flix</span></div>
+    <p>A private collection · Made with love, just for you ❤️</p>
+  </footer>
+
+
+  <!-- ── VIDEO MODAL ── -->
+  <div class="modal-overlay" id="modal" onclick="closeModalOnBg(event)">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <video id="modal-video" controls playsinline></video>
+    </div>
+  </div>
+
+
+  <!-- Scripts (loaded last so DOM is ready) -->
+  <script src="main.js"></script>
+
+</body>
+</html>
