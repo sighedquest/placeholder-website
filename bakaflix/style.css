@@ -107,11 +107,13 @@ nav .tagline {
 }
 
 .hero-eyebrow {
-  font-size: 0.7rem;
-  letter-spacing: 4px;
+  font-size: 0.82rem;
+  letter-spacing: 5px;
   text-transform: uppercase;
-  color: var(--red);
+  color: #ff3b3b;
   margin-bottom: 14px;
+  font-weight: 600;
+  text-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
 }
 
 .hero-title {
@@ -418,10 +420,14 @@ section { padding: 48px 0; }
   justify-content: center;
   background: linear-gradient(160deg, #1a1a1a, #222);
   gap: 12px;
-  color: rgba(255, 255, 255, 0.15);
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.9rem;
-  letter-spacing: 3px;
+  /* filename label — visible enough to guide you, gone once you add a real photo */
+  color: rgba(255, 255, 255, 0.3);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 12px;
+  border: 1px dashed rgba(255,255,255,0.08);
 }
 .carousel-placeholder svg { opacity: 0.15; }
 
@@ -550,4 +556,5 @@ footer p {
   .video-grid      { grid-template-columns: 1fr 1fr; gap: 10px; }
   .carousel-item   { width: 220px; height: 280px; }
   .logo            { font-size: 2rem; }
+   
 }
