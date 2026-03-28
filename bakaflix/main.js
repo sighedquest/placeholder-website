@@ -291,14 +291,91 @@ setupDots('sunkissed-track', 'sunkissed-dots');
 setupDots('apsara-track',    'apsara-dots');
 
 
-/* ── Touch swipe for carousels ── */
+/* Touch swipe handled natively by CSS scroll-snap — no JS needed */
 
-document.querySelectorAll('.carousel-track').forEach(track => {
-  let touchStartX = 0;
-  track.addEventListener('touchstart', e => {
-    touchStartX = e.touches[0].clientX;
-  }, { passive: true });
-  track.addEventListener('touchmove', e => {
-    track.scrollLeft += (touchStartX - e.touches[0].clientX) * 0.5;
-  }, { passive: true });
-});
+
+/* ════════════════════════════════════════════════════════════
+   EXIF ORIENTATION FIX
+   Reads the EXIF rotation tag from each carousel photo and
+   applies a CSS transform to correct sideways/flipped images.
+   Needed because iOS saves portrait photos with EXIF rotation
+   rather than rotating the actual pixels, and not all browsers
+   honour the CSS image-orientation property reliably.
+   ════════════════════════════════════════════════════════════ */
+
+function getExifOrientation(buffer) {
+  const view = new DataView(buffer);
+  if (view.getUint16(0, false) !== 0xFFD8) return null; // not JPEG
+
+  let offset = 2;
+  while (offset < view.byteLength) {
+    const marker = view.getUint16(offset, false);
+    offset += 2;
+    if (marker === 0xFFE1) {                          // APP1 marker
+      if (view.getUint32(offset + 2, false) !== 0x45786966) return null; // no Exif
+      const little = view.getUint16(offset + 10, false) === 0x4949;
+      const ifdOffset = view.getUint32(offset + 14, little) + offset + 10;
+      const entries  = view.getUint16(ifdOffset, little);
+      for (let i = 0; i < entries; i++) {
+        if (view.getUint16(ifdOffset + 2 + i * 12, little) === 0x0112) {
+          return view.getUint16(ifdOffset + 2 + i * 12 + 8, little);
+        }
+      }
+    } else if ((marker & 0xFF00) !== 0xFF00) break;
+    else offset += view.getUint16(offset, false);
+  }
+  return null;
+}
+
+function orientationToTransform(orientation) {
+  // EXIF orientation values → CSS transform
+  switch (orientation) {
+    case 2: return 'scaleX(-1)';
+    case 3: return 'rotate(180deg)';
+    case 4: return 'scaleX(-1) rotate(180deg)';
+    case 5: return 'scaleX(-1) rotate(270deg)';
+    case 6: return 'rotate(90deg)';
+    case 7: return 'scaleX(-1) rotate(90deg)';
+    case 8: return 'rotate(270deg)';
+    default: return '';
+  }
+}
+
+function fixImageOrientation(img) {
+  // Only process images that are already loaded or when they load
+  function process() {
+    fetch(img.src)
+      .then(r => r.arrayBuffer())
+      .then(buf => {
+        const orientation = getExifOrientation(buf);
+        if (!orientation || orientation === 1) return;
+        const transform = orientationToTransform(orientation);
+        if (!transform) return;
+
+        // For 90/270 rotations the width/height swap — compensate with scale
+        const needsSwap = [5, 6, 7, 8].includes(orientation);
+        img.style.transform = transform;
+        img.style.transformOrigin = 'center center';
+        if (needsSwap) {
+          // Scale down to fit within the container after rotation
+          img.style.width  = '100%';
+          img.style.height = '100%';
+          img.style.maxWidth  = 'none';
+          img.style.maxHeight = 'none';
+          // Use a wrapper approach: rotate the img and let object-fit do the rest
+          img.style.transform = transform + ' scale(' +
+            (img.offsetWidth / img.offsetHeight).toFixed(3) + ')';
+        }
+      })
+      .catch(() => {}); // silently skip if fetch fails (e.g. CORS)
+  }
+
+  if (img.complete && img.naturalWidth) {
+    process();
+  } else {
+    img.addEventListener('load', process, { once: true });
+  }
+}
+
+// Apply to all carousel images on load
+document.querySelectorAll('.carousel-item img').forEach(fixImageOrientation);
