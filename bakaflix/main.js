@@ -129,11 +129,22 @@ function playerSetVolume(val) {
 
 function playerToggleFullscreen() {
   const box = document.getElementById('modal-box');
-  if (!document.fullscreenElement) {
-    box.requestFullscreen && box.requestFullscreen();
-  } else {
-    document.exitFullscreen && document.exitFullscreen();
+
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    // Exit fullscreen — standard or webkit
+    (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
+    return;
   }
+
+  // iOS Safari: only the <video> element itself can go fullscreen
+  if (video.webkitEnterFullscreen) {
+    video.webkitEnterFullscreen();
+    return;
+  }
+
+  // Standard (Android Chrome, desktop)
+  const target = box.requestFullscreen ? box : video;
+  (target.requestFullscreen || target.webkitRequestFullscreen || (() => {})).call(target);
 }
 
 /* ── Progress bar scrubbing ── */
@@ -172,12 +183,14 @@ video.addEventListener('loadedmetadata', syncProgress);
 // Click on video itself toggles play/pause
 video.addEventListener('click', playerTogglePlay);
 
-// Fullscreen icon swap
-document.addEventListener('fullscreenchange', () => {
-  const isFs = !!document.fullscreenElement;
+// Fullscreen icon swap — listen for both standard and webkit events
+function onFullscreenChange() {
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
   iconFsExpand.style.display = isFs ? 'none'  : 'block';
   iconFsShrink.style.display = isFs ? 'block' : 'none';
-});
+}
+document.addEventListener('fullscreenchange',       onFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onFullscreenChange);
 
 /* ── Keyboard shortcuts (while modal is open) ── */
 
@@ -289,4 +302,3 @@ document.querySelectorAll('.carousel-track').forEach(track => {
     track.scrollLeft += (touchStartX - e.touches[0].clientX) * 0.5;
   }, { passive: true });
 });
-
