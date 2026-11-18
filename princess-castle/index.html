@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Princess Day!</title>
+  <meta name="description" content="A little fairytale surprise, just for you.">
+  <meta name="theme-color" content="#211c31">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👑%3C/text%3E%3C/svg%3E">
+
+  <!-- Optional storybook fonts. Local serif fallbacks remain in style.css. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ephesis&family=IM+Fell+English:ital@0;1&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Decorative night sky + drifting sparkles (the sparkles are added by script.js) -->
+  <div class="stars" aria-hidden="true"></div>
+  <div class="stars stars--twinkle" aria-hidden="true"></div>
+  <div class="motes" id="motes" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+
+    <header class="title-block">
+      <!-- You can change the heading and the invitation text here -->
+      <h1>Happy Princess Day!</h1>
+      <p class="invite">Open the gate to see your surprise.</p>
+    </header>
+
+    <!-- ============================ THE CASTLE ============================ -->
+    <div class="scene" id="scene">
+
+      <!-- Original castle artwork, drawn with inline SVG (no images, no downloads) -->
+      <svg class="castle" viewBox="0 0 400 500" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#17143f"/>
+            <stop offset=".42" stop-color="#3b2d7a"/>
+            <stop offset=".72" stop-color="#9468b6"/>
+            <stop offset="1" stop-color="#f6b3cb"/>
+          </linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#d8c6ee"/>
+            <stop offset=".5" stop-color="#fff3e4"/>
+            <stop offset="1" stop-color="#cdb7e8"/>
+          </linearGradient>
+          <linearGradient id="roofPink" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffc2dc"/>
+            <stop offset="1" stop-color="#d66a9b"/>
+          </linearGradient>
+          <linearGradient id="roofLav" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d6c6f7"/>
+            <stop offset="1" stop-color="#8a6fd0"/>
+          </linearGradient>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f4d8c"/>
+            <stop offset="1" stop-color="#1c2150"/>
+          </linearGradient>
+          <radialGradient id="moonGlow">
+            <stop offset="0" stop-color="#fff6d6" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#fff6d6" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="stones" width="20" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 .5H20M0 7.5H20M10 .5V7.5M0 7.5V14M20 7.5V14" fill="none" stroke="#a48fc9" stroke-width=".7"/>
+          </pattern>
+          <mask id="crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="500">
+            <rect width="400" height="500" fill="#fff"/>
+            <circle cx="346" cy="62" r="19" fill="#000"/>
+          </mask>
+
+          <!-- Reusable bits -->
+          <g id="sparkle"><path d="M0 -7 Q1 -1 7 0 Q1 1 0 7 Q-1 1 -7 0 Q-1 -1 0 -7Z"/></g>
+          <g id="flower">
+            <g fill="currentColor">
+              <circle cx="0" cy="-4" r="3.2"/><circle cx="3.8" cy="-1.2" r="3.2"/>
+              <circle cx="2.4" cy="3.2" r="3.2"/><circle cx="-2.4" cy="3.2" r="3.2"/>
+              <circle cx="-3.8" cy="-1.2" r="3.2"/>
+            </g>
+            <circle r="2" fill="#f5c76a"/>
+          </g>
+          <path id="leaf" d="M0 0 C3 -5 9 -5 13 0 C9 5 3 5 0 0Z"/>
+          <g id="vine">
+            <path d="M62 452 C48 420 74 400 58 365 C44 332 70 312 60 280 C54 262 64 250 60 236"
+                  fill="none" stroke="#5ba886" stroke-width="2.6" stroke-linecap="round"/>
+            <g fill="#7cc7a2">
+              <use href="#leaf" transform="translate(63 426) rotate(-35)"/>
+              <use href="#leaf" transform="translate(54 405) rotate(200)"/>
+              <use href="#leaf" transform="translate(66 382) rotate(-20)"/>
+              <use href="#leaf" transform="translate(52 350) rotate(195)"/>
+              <use href="#leaf" transform="translate(64 322) rotate(-30)"/>
+              <use href="#leaf" transform="translate(55 296) rotate(200)"/>
+              <use href="#leaf" transform="translate(62 268) rotate(-25)"/>
+            </g>
+            <use href="#flower" transform="translate(56 412) scale(.75)" style="color:#ffb3d1"/>
+            <use href="#flower" transform="translate(60 356) scale(.7)" style="color:#fff1d6"/>
+            <use href="#flower" transform="translate(58 300) scale(.75)" style="color:#ffb3d1"/>
+          </g>
+        </defs>
+
+        <!-- Twilight sky -->
+        <rect width="400" height="500" fill="url(#sky)"/>
+        <g fill="#fff">
+          <circle cx="30" cy="40" r="1.2"/><circle cx="80" cy="90" r="1"/><circle cx="120" cy="22" r="1.4"/>
+          <circle cx="160" cy="70" r="1"/><circle cx="215" cy="25" r="1.2"/><circle cx="262" cy="52" r="1"/>
+          <circle cx="300" cy="30" r="1.4"/><circle cx="372" cy="110" r="1.1"/><circle cx="385" cy="28" r="1"/>
+          <circle cx="20" cy="120" r="1.3"/><circle cx="388" cy="170" r="1"/><circle cx="14" cy="205" r="1"/>
+          <circle cx="248" cy="120" r="1"/><circle cx="150" cy="140" r="1"/>
+        </g>
+        <g fill="#fff" opacity=".1">
+          <ellipse cx="70" cy="215" rx="55" ry="9"/><ellipse cx="95" cy="207" rx="35" ry="8"/>
+          <ellipse cx="335" cy="252" rx="50" ry="9"/><ellipse cx="315" cy="244" rx="30" ry="7"/>
+        </g>
+
+        <!-- Moon -->
+        <circle cx="334" cy="72" r="48" fill="url(#moonGlow)"/>
+        <circle cx="334" cy="72" r="22" fill="#fff6d6" mask="url(#crescent)"/>
+
+        <!-- Twinkling sparkles -->
+        <g fill="#fff6d6">
+          <g transform="translate(40 60)"><use href="#sparkle" class="twinkle" style="--d:0s"/></g>
+          <g transform="translate(120 40)"><use href="#sparkle" class="twinkle" style="--d:.9s"/></g>
+          <g transform="translate(268 70)"><use href="#sparkle" class="twinkle" style="--d:1.7s"/></g>
+          <g transform="translate(380 150)"><use href="#sparkle" class="twinkle" style="--d:.4s"/></g>
+          <g transform="translate(25 180)"><use href="#sparkle" class="twinkle" style="--d:2.1s"/></g>
+          <g transform="translate(155 105)"><use href="#sparkle" class="twinkle" style="--d:1.2s"/></g>
+          <g transform="translate(245 100)"><use href="#sparkle" class="twinkle" style="--d:2.6s"/></g>
+          <g transform="translate(365 215)"><use href="#sparkle" class="twinkle" style="--d:.7s"/></g>
+        </g>
+
+        <!-- Distant hills -->
+        <path d="M0 415 Q80 372 160 410 T310 392 T400 402 V470 H0Z" fill="#4b3a92" opacity=".6"/>
+        <path d="M0 440 Q120 410 230 436 T400 425 V470 H0Z" fill="#3b3a85" opacity=".9"/>
+
+        <!-- Tall middle tower -->
+        <rect x="176" y="118" width="48" height="342" fill="url(#wall)"/>
+        <rect x="176" y="118" width="48" height="342" fill="url(#stones)" opacity=".4"/>
+        <path d="M166 120 Q190 96 200 32 Q210 96 234 120Z" fill="url(#roofPink)"/>
+        <rect x="171" y="118" width="58" height="7" rx="2" fill="#e9b949"/>
+        <circle cx="200" cy="30" r="2.6" fill="#f5c76a"/>
+        <path d="M200 30 V10" stroke="#f5c76a" stroke-width="1.5"/>
+        <path d="M200 11 L218 16 L200 22Z" fill="#ff9ec7"/>
+        <path class="win" d="M193 178 V154 A7 7 0 0 1 207 154 V178Z" style="--d:1s"/>
+
+        <!-- Main keep -->
+        <rect x="100" y="240" width="200" height="220" fill="url(#wall)"/>
+        <rect x="100" y="240" width="200" height="220" fill="url(#stones)" opacity=".45"/>
+        <g fill="url(#wall)">
+          <rect x="100" y="228" width="18" height="13"/><rect x="126" y="228" width="18" height="13"/>
+          <rect x="152" y="228" width="18" height="13"/><rect x="178" y="228" width="18" height="13"/>
+          <rect x="204" y="228" width="18" height="13"/><rect x="230" y="228" width="18" height="13"/>
+          <rect x="256" y="228" width="18" height="13"/><rect x="282" y="228" width="18" height="13"/>
+        </g>
+
+        <!-- Left tower -->
+        <rect x="60" y="185" width="62" height="275" fill="url(#wall)"/>
+        <rect x="60" y="185" width="62" height="275" fill="url(#stones)" opacity=".45"/>
+        <path d="M53 185 Q81 160 91 98 Q101 160 129 185Z" fill="url(#roofLav)"/>
+        <rect x="55" y="183" width="72" height="7" rx="2" fill="#e9b949"/>
+        <circle cx="91" cy="96" r="2.5" fill="#f5c76a"/>
+        <path d="M91 96 V76" stroke="#f5c76a" stroke-width="1.5"/>
+        <path d="M91 77 L108 82 L91 88Z" fill="#ff9ec7"/>
+        <path class="win" d="M84 262 V238 A7 7 0 0 1 98 238 V262Z" style="--d:.3s"/>
+        <path class="win" d="M84 342 V318 A7 7 0 0 1 98 318 V342Z" style="--d:2.2s"/>
+
+        <!-- Right tower -->
+        <rect x="278" y="185" width="62" height="275" fill="url(#wall)"/>
+        <rect x="278" y="185" width="62" height="275" fill="url(#stones)" opacity=".45"/>
+        <path d="M271 185 Q299 160 309 98 Q319 160 347 185Z" fill="url(#roofLav)"/>
+        <rect x="273" y="183" width="72" height="7" rx="2" fill="#e9b949"/>
+        <circle cx="309" cy="96" r="2.5" fill="#f5c76a"/>
+        <path d="M309 96 V76" stroke="#f5c76a" stroke-width="1.5"/>
+        <path d="M309 77 L326 82 L309 88Z" fill="#ff9ec7"/>
+        <path class="win" d="M302 262 V238 A7 7 0 0 1 316 238 V262Z" style="--d:1.6s"/>
+        <path class="win" d="M302 342 V318 A7 7 0 0 1 316 318 V342Z" style="--d:.8s"/>
+
+        <!-- Keep windows and the heart rose-window -->
+        <path class="win" d="M129 294 V274 A6 6 0 0 1 141 274 V294Z" style="--d:2.8s"/>
+        <path class="win" d="M259 294 V274 A6 6 0 0 1 271 274 V294Z" style="--d:1.3s"/>
+        <circle class="win" cx="200" cy="262" r="11" style="--d:.5s"/>
+        <path d="M200 268 C191 262 193 256 197 256 C199 256 200 258 200 259 C200 258 201 256 203 256 C207 256 209 262 200 268Z" fill="#e0558f"/>
+
+        <!-- Stone arch around the gate (the real gate button sits on top of this) -->
+        <path d="M127 460 V355 A73 73 0 0 1 273 355 V460Z" fill="#c4aee6"/>
+        <path d="M127 460 V355 A73 73 0 0 1 273 355 V460Z" fill="url(#stones)" opacity=".5"/>
+        <path d="M138 460 V355 A62 62 0 0 1 262 355 V460Z" fill="#2a1a40" stroke="#f5c76a" stroke-width="2.5"/>
+
+        <!-- Vines and blossoms climbing the towers -->
+        <use href="#vine"/>
+        <use href="#vine" transform="translate(400 0) scale(-1 1)"/>
+
+        <!-- Garden ground, doorstep, path, flowers -->
+        <path d="M0 452 Q100 446 200 450 T400 448 V500 H0Z" fill="url(#ground)"/>
+        <rect x="120" y="452" width="160" height="8" rx="3" fill="#e6d9f5"/>
+        <path d="M146 460 L100 500 H300 L254 460Z" fill="#f6dff0" opacity=".2"/>
+        <use href="#flower" transform="translate(22 470) scale(1.1)" style="color:#ff9ec7"/>
+        <use href="#flower" transform="translate(50 488) scale(.9)" style="color:#fff1d6"/>
+        <use href="#flower" transform="translate(84 466) scale(.8)" style="color:#c9b6f0"/>
+        <use href="#flower" transform="translate(106 486) scale(1)" style="color:#ff9ec7"/>
+        <use href="#flower" transform="translate(10 456) scale(.7)" style="color:#c9b6f0"/>
+        <use href="#flower" transform="translate(292 470) scale(.8)" style="color:#ff9ec7"/>
+        <use href="#flower" transform="translate(316 487) scale(1)" style="color:#c9b6f0"/>
+        <use href="#flower" transform="translate(346 466) scale(.9)" style="color:#fff1d6"/>
+        <use href="#flower" transform="translate(378 484) scale(1.1)" style="color:#ff9ec7"/>
+        <use href="#flower" transform="translate(262 488) scale(.7)" style="color:#ffd1e3"/>
+        <use href="#flower" transform="translate(392 456) scale(.8)" style="color:#ff9ec7"/>
+      </svg>
+
+      <!-- THE GATE: a real <button>, so click, tap, Enter and Space all work -->
+      <button class="gate" id="gate" type="button"
+              aria-label="Open the castle gate to reveal your Princess Day letter"
+              aria-expanded="false" aria-controls="letter">
+        <span class="gate-frame" aria-hidden="true">
+          <span class="gate-light"></span>
+          <span class="door door--left"><span class="door__ring"></span></span>
+          <span class="door door--right"><span class="door__ring"></span></span>
+        </span>
+      </button>
+
+      <p class="hint" aria-hidden="true">✦ Tap or click the gate ✦</p>
+    </div>
+
+    <!-- ============================ THE LETTER ============================ -->
+    <section class="letter-layer" id="letter" role="dialog" aria-modal="true"
+             aria-labelledby="letter-title" tabindex="-1">
+
+      <div class="scroll">
+        <div class="rod" aria-hidden="true"></div>
+
+        <div class="paper-wrap">
+          <div class="paper">
+            <div class="paper-inner" tabindex="0">
+
+              <!-- Title of the scroll. Change it to anything you like. -->
+              <h2 class="letter-title" id="letter-title">For my Princess</h2>
+
+              <svg class="flourish" viewBox="0 0 220 24" aria-hidden="true" focusable="false">
+                <path d="M10 12 C40 2 70 22 100 12" fill="none" stroke="#b07a25" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M120 12 C150 22 180 2 210 12" fill="none" stroke="#b07a25" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M110 19 C102 13 104 7 108 7 C109.6 7 110 8.4 110 9 C110 8.4 110.4 7 112 7 C116 7 118 13 110 19Z" fill="#c2477a"/>
+              </svg>
+              <!-- <h2 class="letter-title" id="letter-title">To My Princess</h2> -->
+
+                <div class="letter-text" id="letter-body">
+                    <p>
+                        My princess, fairest of all,<br>
+                        Thy beauty leaves the stars outshone.<br>
+                        Thy shining hair puts moonlight to shame.<br>
+                        The moon looks down and tries to do the same.
+                    </p>
+
+                    <p>
+                        When thou dost smile, I forget what I planned to say;<br>
+                        I had a clever line, then watched it slip away.<br>
+                        So here’s the truth, as plain as it can be:<br>
+                        Thy bosom is lovely and thou waist too.<br>
+                        So is thou thicc ass.
+                    </p>
+
+                    <p>
+                        The whole realm sings thy praise in art,<br>
+                        Thy beauty charms my eyes; thy love, my heart.
+                    </p>
+                </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="rod" aria-hidden="true"></div>
+      </div>
+
+      <!-- Subtle replay control -->
+      <button class="replay" id="replay" type="button"><span aria-hidden="true">↺</span> Replay the surprise</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,533 @@
+/* =====================================================================
+   Princess Day — style.css
+   Sections: 1 Basics · 2 Night sky · 3 Page layout · 4 Castle scene
+             5 The gate · 6 The letter scroll · 7 Animations · 8 Reduced motion
+   Animation timings (--gate-ms, --unroll-ms ...) are set from script.js,
+   at the top of that file, so you only have to change them in one place.
+   ===================================================================== */
+
+/* ---------- 1. Basics ------------------------------------------------ */
+:root {
+    --night: #211c31;
+    --pink: #d9aeb8;
+    --rose: #9a5965;
+    --lavender: #aaa0ba;
+    --cream: #f4e9d8;
+    --gold: #c6a879;
+    --ink: #40342f;            /* letter text colour (dark brown on parchment) */
+  
+    /* Hand-lettered storybook title with graceful local fallbacks. */
+    --font-display: "Ephesis", "Apple Chancery", "Lucida Calligraphy", cursive;
+    /* Old-style, easy-to-read serif for the letter itself. */
+    --font-letter: "Cormorant Garamond", "IM Fell English", "Palatino Linotype",
+                   "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  }
+  
+  *, *::before, *::after { box-sizing: border-box; }
+  
+  html { background: var(--night); -webkit-text-size-adjust: 100%; }
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--cream);
+    font-family: var(--font-letter);
+    background:
+      radial-gradient(ellipse at 50% 4%, rgba(177, 135, 148, .34), transparent 56%),
+      linear-gradient(180deg, #211c31 0%, #30263c 56%, #514052 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  
+  /* ---------- 2. Night sky (stars + drifting sparkles) ----------------- */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 7% 10%, #fff 55%, transparent),
+      radial-gradient(1.5px 1.5px at 15% 62%, #fff 55%, transparent),
+      radial-gradient(2px 2px at 27% 24%, #ffe9a8 55%, transparent),
+      radial-gradient(1.5px 1.5px at 38% 84%, #fff 55%, transparent),
+      radial-gradient(2px 2px at 52% 8%, #fff 55%, transparent),
+      radial-gradient(1.5px 1.5px at 63% 48%, #fff 55%, transparent),
+      radial-gradient(2px 2px at 78% 18%, #ffe9a8 55%, transparent),
+      radial-gradient(1.5px 1.5px at 88% 72%, #fff 55%, transparent),
+      radial-gradient(2px 2px at 94% 38%, #fff 55%, transparent),
+      radial-gradient(1.5px 1.5px at 45% 92%, #fff 55%, transparent);
+  }
+  .stars--twinkle {
+    background-image:
+      radial-gradient(2px 2px at 11% 38%, #fff 55%, transparent),
+      radial-gradient(1.5px 1.5px at 22% 88%, #ffe9a8 55%, transparent),
+      radial-gradient(2px 2px at 33% 6%, #fff 55%, transparent),
+      radial-gradient(1.5px 1.5px at 47% 56%, #fff 55%, transparent),
+      radial-gradient(2px 2px at 58% 30%, #ffe9a8 55%, transparent),
+      radial-gradient(1.5px 1.5px at 71% 80%, #fff 55%, transparent),
+      radial-gradient(2px 2px at 84% 6%, #fff 55%, transparent),
+      radial-gradient(1.5px 1.5px at 96% 58%, #fff 55%, transparent);
+    opacity: .48;
+  }
+  
+  .motes { display: none; }
+  .mote {
+    position: absolute;
+    bottom: -14px;
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    background: #ffe9a8;
+    opacity: 0;
+    clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+    animation: float var(--t) linear var(--d) infinite;
+  }
+  
+  /* ---------- 3. Page layout ------------------------------------------- */
+  .stage {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2.4vh, 22px);
+    padding: 18px 12px 22px;
+  }
+  
+  .title-block { text-align: center; max-width: min(94vw, 58rem); }
+  
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    line-height: .95;
+    text-wrap: balance;
+    color: #ead7b8;
+    text-shadow: 0 2px 18px rgba(13, 10, 22, .28);
+    animation: rise .9s ease both;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    h1 {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+  
+  .invite {
+    margin: .35em 0 0;
+    font-style: italic;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1.15rem, 3.8vw, 1.45rem);
+    letter-spacing: .035em;
+    color: #e8d9cf;
+    animation: rise .9s .12s ease both;
+  }
+  
+  /* ---------- 4. Castle scene ------------------------------------------ */
+  .scene {
+    --scene-w: min(92vw, 520px, calc((100vh - 190px) * .8));
+    position: relative;
+    width: max(240px, var(--scene-w));
+    aspect-ratio: 4 / 5;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(10, 8, 16, .42), 0 0 44px rgba(209, 174, 172, .08);
+    animation: rise 1.1s .15s ease both;
+  }
+  @supports (height: 100svh) {
+    .scene { --scene-w: min(92vw, 520px, calc((100svh - 190px) * .8)); }
+  }
+  
+  .castle {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    filter: saturate(.72) sepia(.08) contrast(.93) brightness(1.025);
+  }
+  .castle > g[fill="#fff6d6"] { opacity: .48; }
+
+  /* A quiet paper grain softens the crisp vector edges without obscuring the scene. */
+  .scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: .13;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+  
+  /* warm light spilling out of the open gate */
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 74%, rgba(255, 224, 180, .22), transparent 58%);
+    opacity: 0;
+    transition: opacity var(--gate-close-ms) ease;
+  }
+  .gate-open .scene::after { opacity: 1; transition-duration: var(--gate-ms); }
+  
+  .win {
+    fill: #f2d7a8;
+    stroke: #b99560;
+    stroke-width: .8;
+    filter: drop-shadow(0 0 2px rgba(255, 219, 177, .55));
+  }
+  .twinkle { opacity: .66; }
+  
+  .hint {
+    position: absolute;
+    z-index: 3;
+    left: 0; right: 0;
+    bottom: 2.5%;
+    margin: 0;
+    text-align: center;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(1rem, 3.4vw, 1.2rem);
+    letter-spacing: .045em;
+    color: #f0e4d2;
+    text-shadow: 0 1px 5px rgba(20, 10, 30, .75);
+    pointer-events: none;
+    animation: none;
+    transition: opacity .6s ease;
+  }
+  .gate-open .hint { opacity: 0; }
+  
+  /* ---------- 5. The gate ---------------------------------------------- */
+  /* Position/size match the arch drawn in the SVG (x 140–260, y 295–452 of 400×500) */
+  .gate {
+    position: absolute;
+    left: 35%;
+    top: 59%;
+    width: 30%;
+    height: 31.4%;
+    z-index: 2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 50% 50% 0 0 / 38.2% 38.2% 0 0;   /* arched top */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    animation: none;
+  }
+  .gate::before {               /* a bigger invisible tap area for thumbs */
+    content: "";
+    position: absolute;
+    inset: -14px -14px 0;
+    border-radius: inherit;
+  }
+  .gate:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 6px;
+    box-shadow: 0 0 0 9px rgba(245, 199, 106, .65);
+    animation: none;
+  }
+  .gate-open .gate { animation: none; cursor: default; }
+  
+  .gate-frame {
+    position: absolute;
+    inset: 0;
+    display: block;
+    perspective: 600px;
+    border-radius: inherit;
+    transition: transform .35s ease;
+  }
+  .gate-open .gate-frame { transform: none; }
+  .stage:not(.gate-open) .gate:hover .gate-frame { transform: scale(1.03); }
+  
+  /* the golden light behind the doors */
+  .gate-light {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(255, 241, 211, .94) 0%, rgba(218, 170, 126, .92) 42%, rgba(126, 79, 81, .96) 100%);
+  }
+  .gate-open .gate-light { animation: breathe 3s ease-in-out infinite; }
+  
+  .door {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 50%;
+    display: block;
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, .2) 0 1px, transparent 1px 25%),
+      linear-gradient(180deg, #765a69 0%, #57414f 55%, #3c303b 100%);
+    box-shadow: inset 0 0 0 1px rgba(222, 194, 157, .48), inset 0 0 14px rgba(0, 0, 0, .28);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform var(--gate-close-ms) cubic-bezier(.55, .05, .25, 1), filter .25s ease;
+  }
+  .door--left  { left: 0;  transform-origin: 0 50%;    border-top-left-radius: 100% 38.2%; }
+  .door--right { right: 0; transform-origin: 100% 50%; border-top-right-radius: 100% 38.2%; }
+  
+  /* golden straps with studs */
+  .door::before, .door::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 6%;
+    background:
+      radial-gradient(circle at center, #fff6cf 0 1.4px, transparent 1.9px) 0 50% / 12px 100% repeat-x,
+      linear-gradient(#e1c99d, #ad8b5d 60%, #80613e);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+  .door::before { top: 42%; }
+  .door::after  { top: 74%; }
+  
+  .door__ring {
+    position: absolute;
+    top: 58%;
+    width: 22%;
+    aspect-ratio: 1;
+    border: 2px solid #d0b184;
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  }
+  .door--left  .door__ring { right: 10%; }
+  .door--right .door__ring { left: 10%; }
+  
+  .gate:hover .door { filter: brightness(1.12); }
+  
+  /* OPEN: the doors swing inward */
+  .gate-open .door { transition-duration: var(--gate-ms); }
+  .gate-open .door--left  { transform: rotateY(88deg); }
+  .gate-open .door--right { transform: rotateY(-88deg); }
+  
+  /* ---------- 6. The letter scroll ------------------------------------- */
+  .letter-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 12px;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 226, 150, .25), rgba(14, 10, 40, .8) 70%);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .6s ease var(--rollup-ms), visibility 0s linear calc(var(--rollup-ms) + 600ms);
+  }
+  .letter-layer:focus { outline: none; }
+  .scroll-up .letter-layer {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .6s ease, visibility 0s;
+  }
+  
+  .scroll {
+    width: min(88vw, 460px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(16px) scale(.9);
+    transition: transform .5s ease var(--rollup-ms), opacity .5s ease var(--rollup-ms);
+  }
+  .scroll-up .scroll {
+    opacity: 1;
+    transform: none;
+    transition: transform .8s ease, opacity .5s ease;
+  }
+  
+  /* wooden rollers with golden knobs */
+  .rod {
+    position: relative;
+    z-index: 1;
+    width: calc(100% + 12px);
+    height: 22px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #f4dfae 0%, #d3a95a 45%, #8f5f2a 100%);
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, .5), 0 3px 6px rgba(0, 0, 0, .35);
+  }
+  .rod::before, .rod::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 26px;
+    height: 26px;
+    margin-top: -13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff0bd, #e2b24c 45%, #9a6a22);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+  }
+  .rod::before { left: -8px; }
+  .rod::after  { right: -8px; }
+  
+  /* The paper "unrolls" by growing from 0 to its full height */
+  .paper-wrap {
+    width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--rollup-ms) ease-in-out;
+  }
+  .scroll-up .paper-wrap {
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--unroll-ms) cubic-bezier(.45, .05, .2, 1) var(--unroll-delay);
+  }
+  
+  .paper {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, .55), transparent 55%),
+      radial-gradient(ellipse at 90% 100%, rgba(160, 110, 50, .28), transparent 60%),
+      linear-gradient(90deg, rgba(120, 80, 30, .28), transparent 9%, transparent 91%, rgba(120, 80, 30, .28)),
+      #f4e4bd;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .4);
+  }
+  .paper::after {               /* fine inner border */
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(160, 110, 40, .4);
+    pointer-events: none;
+  }
+  
+  .paper-inner {
+    max-height: calc(100vh - 190px);
+    max-height: calc(100dvh - 190px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(24px, 6vw, 36px) clamp(20px, 5.5vw, 38px);
+  }
+  .paper-inner:focus-visible { outline: 3px solid #7b2b55; outline-offset: -6px; }
+  
+  .letter-title {
+    --i: 0;
+    margin: 0 0 .1em;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 6.6vw, 2.4rem);
+    line-height: 1.1;
+    color: #704653;
+    text-wrap: balance;
+  }
+  .flourish {
+    --i: 1;
+    display: block;
+    width: min(220px, 70%);
+    height: auto;
+    margin: 0 auto 1.1em;
+  }
+  
+  .letter-text {
+    font-family: var(--font-letter);
+    font-size: clamp(1.22rem, 4.8vw, 1.5rem);
+    line-height: 1.65;
+    color: var(--ink);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .letter-text p { margin: 0 0 1em; text-wrap: pretty; }
+  .letter-text p:last-child { margin-bottom: 0; }
+  .letter-text .signature {
+    margin-top: 1.2em;
+    text-align: right;
+    font-family: var(--font-display);
+    font-size: 1.5em;
+    line-height: 1.2;
+    color: #704653;
+  }
+  
+  /* Text that fades in after the scroll has unrolled (script.js adds .text-in) */
+  .letter-title, .flourish, .letter-text > * {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .text-in .letter-title,
+  .text-in .flourish,
+  .text-in .letter-text > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--text-ms) ease calc(var(--i, 0) * 180ms),
+      transform var(--text-ms) ease calc(var(--i, 0) * 180ms);
+  }
+  
+  /* the quiet replay button */
+  .replay {
+    font: inherit;
+    font-size: 1rem;
+    min-height: 44px;
+    padding: .55em 1.3em;
+    color: var(--cream);
+    background: rgba(255, 244, 224, .08);
+    border: 1px solid rgba(245, 199, 106, .65);
+    border-radius: 999px;
+    cursor: pointer;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .4s ease, background .2s ease, visibility 0s linear .4s;
+  }
+  .text-in .replay {
+    visibility: visible;
+    opacity: .85;
+    transition: opacity .8s ease .6s, background .2s ease, visibility 0s linear .6s;
+  }
+  .text-in .replay:hover { opacity: 1; background: rgba(255, 244, 224, .2); }
+  .replay:focus-visible { outline: 3px solid #fff; outline-offset: 3px; opacity: 1; }
+  
+  /* ---------- 7. Animations -------------------------------------------- */
+  @keyframes rise     { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes starfade { from { opacity: .3; } to { opacity: 1; } }
+  @keyframes twinkle  { 0%, 100% { opacity: .25; transform: scale(.55); } 50% { opacity: 1; transform: scale(1.1); } }
+  @keyframes flicker  { 0%, 100% { opacity: 1; } 45% { opacity: .82; } 60% { opacity: .95; } }
+  @keyframes bob      { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @keyframes breathe  { 50% { filter: brightness(1.14); } }
+  @keyframes halo {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 222, 140, .65), 0 0 22px 2px rgba(255, 222, 140, .35); }
+    70%, 100% { box-shadow: 0 0 0 18px rgba(255, 222, 140, 0), 0 0 22px 2px rgba(255, 222, 140, .15); }
+  }
+  @keyframes float {
+    0%   { transform: translate(0, 0) scale(.6); opacity: 0; }
+    15%  { opacity: .85; }
+    100% { transform: translate(var(--drift), -105vh) scale(1); opacity: 0; }
+  }
+  
+  /* sparkle burst that flies out of the gate when it opens (created by script.js) */
+  .burst {
+    position: absolute;
+    left: 50%;
+    top: 74%;
+    width: var(--s);
+    height: var(--s);
+    margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    background: radial-gradient(circle, rgba(255, 238, 204, .9), rgba(255, 224, 190, .12) 70%);
+    filter: blur(.35px);
+    pointer-events: none;
+    animation: burst 1.25s ease-out forwards;
+  }
+  @keyframes burst {
+    0%   { transform: translate(0, 0) scale(.3); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(180deg); opacity: 0; }
+  }
+  
+  /* ---------- 8. Reduced motion ---------------------------------------- */
+  /* Everything still works; it just happens instantly, and nothing loops. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition-duration: .01ms !important;
+      transition-delay: 0s !important;
+    }
+    .mote, .burst { display: none; }
+  }
+  
